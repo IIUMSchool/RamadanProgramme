@@ -83,20 +83,14 @@ a{color:inherit}
 /* ---------- Bar under the slide ---------- */
 .bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
 .bar::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--gold)}
-.bar nav{max-width:1120px;min-height:68px;margin:auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.bar nav{max-width:1120px;min-height:68px;margin:auto;padding:10px 24px;display:flex;align-items:center;justify-content:center}
 .links{display:flex;gap:32px}
 .links a{text-decoration:none;font-weight:500;padding:8px 0}
 .links a:hover{color:var(--red);text-decoration:underline;text-underline-offset:6px}
-.button{display:inline-block;border:0;border-radius:12px;background:var(--red);color:#fff;font:600 1.125rem/1.2 "EB Garamond",Georgia,serif;padding:13px 24px;text-decoration:none;white-space:nowrap;cursor:pointer}
-.button:hover{background:var(--red-deep)}
-.button:disabled{opacity:.6;cursor:progress}
 @media (max-width:640px){
   .bar nav{padding:10px 16px;gap:12px}
   .links{gap:18px}
-  .links a.wide{display:none}
-  .button{padding:13px 16px}
 }
-@media (max-width:359px){.links{gap:12px}.bar .button{padding:13px 10px;font-size:1rem}.links a{font-size:1rem}}
 
 /* ---------- Sections ---------- */
 section{padding:clamp(64px,8vw,104px) 24px;position:relative}
@@ -139,21 +133,10 @@ h3{font:700 1.5rem/1.2 "Cinzel",Georgia,serif}
 @media (min-width:960px){.split{grid-template-columns:5fr 6fr;gap:72px;align-items:start}}
 .split h2{font-size:clamp(1.75rem,3.2vw,2.5rem)}
 .split h2+p{margin-top:16px;color:var(--soft)}
-dl{margin:32px 0 0;border-top:1px solid var(--line)}
+dl{margin:0;border-top:1px solid var(--line)}
 dl div{padding:16px 0;border-bottom:1px solid var(--line)}
 dt{font-weight:600;font-size:1.25rem}
 dd{margin:0;color:var(--soft)}
-
-form{display:grid;gap:20px;margin-top:28px}
-.field{display:grid;gap:6px}
-label{font-weight:600}
-input,select{width:100%;min-height:50px;border:1px solid #a58f8e;border-radius:10px;background:#fff;color:var(--ink);font:400 1.1875rem/1.3 "EB Garamond",Georgia,serif;padding:10px 14px}
-input::placeholder{color:#756a6a;opacity:1}
-input:focus,select:focus{outline:3px solid var(--blush);border-color:var(--red)}
-@media (min-width:560px){form{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}}
-.notice{margin-top:24px;padding:18px 22px;border-radius:14px;background:var(--blush)}
-.notice.error{background:#fff;border:2px solid var(--red)}
-.notice strong{display:block;font-size:1.25rem;font-weight:600}
 
 footer{border-top:3px solid;border-image:var(--gold) 1;padding:32px 24px}
 footer .inner{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
@@ -195,11 +178,10 @@ footer strong{font-weight:600}
 <div class="bar">
   <nav aria-label="Primary">
     <div class="links">
-      <a class="wide" href="#overview">Overview</a>
+      <a href="#overview">Overview</a>
       <a href="#programme">Programme</a>
       <a href="#venue">Venue</a>
     </div>
-    <a class="button" href="#rsvp">Confirm Attendance</a>
   </nav>
 </div>
 
@@ -261,50 +243,12 @@ footer strong{font-weight:600}
         <p class="lead">Venue &amp; Hospitality</p>
         <h2>ISSB <em>Multipurpose Hall</em></h2>
         <p>Hosted at the International Islamic School Malaysia (Secondary) campus. Dedicated wudu facilities, prayer halls, and family dining zones are prepared for all attendees.</p>
-        <dl>
+      </div>
+      <dl>
           <div><dt>26 February 2027, Friday</dt><dd>1448H/2027M, 4:00 p.m. until 10:00 p.m.</dd></div>
           <div><dt>ISSB Multipurpose Hall</dt><dd>IISM Secondary Campus, Gombak</dd></div>
           <div><dt>Attire</dt><dd>Modest traditional or festive attire (Baju Melayu / Baju Kurung / Jubah).</dd></div>
         </dl>
-      </div>
-
-      <div id="rsvp">
-        <p class="lead">Guest Registration</p>
-        <h2>Confirm Your <em>Attendance</em></h2>
-        <p>Help the Da’wah and Irshad Department prepare seating and Iftar meals for your family.</p>
-        <form id="rsvp-form">
-          <div class="field full">
-            <label for="guest-name">Full Name</label>
-            <input id="guest-name" name="guestName" type="text" required maxlength="120" autocomplete="name" placeholder="e.g. Ahmad Zulkifli">
-          </div>
-          <div class="field">
-            <label for="guest-role">Community Role</label>
-            <select id="guest-role" name="guestRole">
-              <option>Parent / Guardian</option>
-              <option>IISM Student</option>
-              <option>Alumni</option>
-              <option>Staff / Faculty</option>
-              <option>Invited Guest</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="guest-count">Number of Attendees</label>
-            <select id="guest-count" name="guestCount">
-              <option value="1">1 Guest</option>
-              <option value="2">2 Guests</option>
-              <option value="3">3 Guests</option>
-              <option value="4">4 Guests</option>
-              <option value="5+">5+ Family Members</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label for="guest-notes">Notes (Optional)</label>
-            <input id="guest-notes" name="guestNotes" type="text" maxlength="500" placeholder="Student name, class, or accessibility needs">
-          </div>
-          <div class="full"><button class="button" type="submit">Confirm Attendance</button></div>
-        </form>
-        <div id="rsvp-status" role="status"></div>
-      </div>
     </div>
   </section>
 </main>
@@ -319,50 +263,5 @@ footer strong{font-weight:600}
   </div>
 </footer>
 
-<script>
-/* Paste your Google Apps Script Web App address between the quotes.
-   It ends in /exec. How to get it: setup/rsvp-apps-script.gs */
-const RSVP_ENDPOINT = "";
-
-const form = document.getElementById("rsvp-form");
-const statusBox = document.getElementById("rsvp-status");
-const button = form.querySelector("button");
-
-function show(title, text, isError) {
-  const box = document.createElement("div");
-  const strong = document.createElement("strong");
-  box.className = "notice" + (isError ? " error" : "");
-  strong.textContent = title;
-  box.append(strong, text);
-  statusBox.replaceChildren(box);
-}
-
-form.addEventListener("submit", async function (event) {
-  event.preventDefault();
-  if (!RSVP_ENDPOINT) {
-    show("Registration is not open yet", "Your details were not sent. Please check back soon.", true);
-    return;
-  }
-  const data = new URLSearchParams(new FormData(form));
-  const name = data.get("guestName").trim();
-  const count = data.get("guestCount");
-  button.disabled = true;
-  button.textContent = "Sending…";
-  try {
-    const response = await fetch(RSVP_ENDPOINT, { method: "POST", body: data });
-    const result = await response.json();
-    if (!result.ok) throw new Error(result.error);
-    form.reset();
-    show("Jazakumullahu Khairan, Attendance Recorded",
-      "Thank you, " + name + ". Your registration for " + count +
-      " attendee(s) on Friday, 26 February 2027 at ISSB Multipurpose Hall has been recorded.");
-  } catch (error) {
-    show("We could not confirm your registration", "Please check your internet connection and try again. Your details are still in the form.", true);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Confirm Attendance";
-  }
-});
-</script>
 </body>
 </html>
